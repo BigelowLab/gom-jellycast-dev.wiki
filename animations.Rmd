@@ -3,7 +3,7 @@ title: "Making Jellyfish Sighting Prediction Animations"
 output: github_document
 ---
 
-# Tutorial on creating histograms to analyze covariate data at presence and absence points
+# Tutorial on creating animations to display prediction maps across several days
 
 ```{r setup, include=FALSE}
 knitr::opts_knit$set(root.dir = "/mnt/s1/projects/ecocast/projects/gom-jellycast-dev")
