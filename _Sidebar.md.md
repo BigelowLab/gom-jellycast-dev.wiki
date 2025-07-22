@@ -1,3 +1,3 @@
 ## Tutorials
 - [Histogram](histogram)
-- [Prediction](prediction)
+- [Prediction Maps](prediction)
