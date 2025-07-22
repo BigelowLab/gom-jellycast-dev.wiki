@@ -1,9 +1,7 @@
 ---
-title: "Making Jellyfish Sighting Prediction Maps"
+title: "# Tutorial on creating jellyfish sighting prediction maps"
 output: github_document
 ---
-
-# Tutorial on creating prediction maps
 
 ```{r setup, include=FALSE}
 knitr::opts_knit$set(root.dir = "/mnt/s1/projects/ecocast/projects/gom-jellycast-dev")
@@ -23,6 +21,10 @@ cfg = read_config("/mnt/s1/projects/ecocast/projects/gom-jellycast-dev/data/vers
 target_date = as.Date("2025-07-01")
 ```
 
+```{r, echo=FALSE}
+glimpse(cfg)
+```
+
 ## 3. initialize configuration information
 ```{r}
 root = cfg[["root"]]
@@ -40,10 +42,14 @@ target_month = month(target_date)
 ## 4. prep observation points
 ### 4A. initialize presence and absence points
 
-```{r}
+```{r, warning=FALSE}
 pts = make_obs_bkg(sp = species, random = TRUE)
 obs = pts$obs
 bkg = pts$bkg
+```
+
+```{r, echo=FALSE}
+glimpse(pts)
 ```
 
 ### 4B. filter observation points for the target date
@@ -79,16 +85,35 @@ if(has_deptho){
 }
 ```
 
+```{r, echo=FALSE}
+glimpse(x)
+```
+
 ## 6. build data frame
 ```{r}
 df = write_df(x, month_obs, month_bkg)
+```
+
+```{r, echo=FALSE}
+glimpse(df)
 ```
 
 ## 7. split train and test data
 ```{r}
 prep = prep_split(seed = cfg$seed %||% 123, data = df)
 train = prep$train
+```
+
+```{r, echo=FALSE}
+glimpse(train)
+```
+
+```{r}
 test = prep$test
+```
+
+```{r, echo=FALSE}
+glimpse(test)
 ```
 
 ## 8. select model

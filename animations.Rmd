@@ -1,9 +1,7 @@
 ---
-title: "Making Jellyfish Sighting Prediction Animations"
+title: "Tutorial on creating animations to display prediction maps across several days"
 output: github_document
 ---
-
-# Tutorial on creating animations to display prediction maps across several days
 
 ```{r setup, include=FALSE}
 knitr::opts_knit$set(root.dir = "/mnt/s1/projects/ecocast/projects/gom-jellycast-dev")
@@ -21,6 +19,10 @@ library(lubridate)
 ```{r}
 cfg = read_config("/mnt/s1/projects/ecocast/projects/gom-jellycast-dev/data/versions/v1/v1.015/v1.015.yaml")
 target_date = as.Date("2025-07-01")
+```
+
+```{r, echo=FALSE}
+glimpse(cfg)
 ```
 
 ## 3. initialize configuration information
@@ -44,6 +46,10 @@ target_month = month(target_date)
 pts = make_obs_bkg(sp = species, random = TRUE)
 obs = pts$obs
 bkg = pts$bkg
+```
+
+```{r, echo=FALSE}
+glimpse(pts)
 ```
 
 ### 4B. filter observation points for the target date
@@ -73,9 +79,17 @@ if(has_deptho){
 }
 ```
 
+```{r, echo=FALSE}
+glimpse(x)
+```
+
 ## 6. build data frame
 ```{r}
 df = write_df(x, month_obs, month_bkg)
+```
+
+```{r, echo=FALSE}
+glimpse(df)
 ```
 
 ## 7. plot histogram
