@@ -1,1 +1,1 @@
-Welcome to the gom-jellycast-dev wiki!
+Welcome to the gom-jellycast wiki!
